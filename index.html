@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1200">
+<title>Media Kit 2026 — Enzo Parmé</title>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --black:#060608;--dark:#0C0C12;--grey:#1A1A1F;--grey2:#242430;
+  --cyan:#00D4FF;--orange:#FF4500;--white:#F0F0F0;
+  --dim:rgba(240,240,240,0.5);--faint:rgba(240,240,240,0.2);--mid:rgba(240,240,240,0.3);
+  --cyan-dim:rgba(0,212,255,0.12);
+  --fd:Impact,'Arial Narrow',Arial,sans-serif;
+  --fm:'Courier New',Consolas,monospace;
+  --fb:Arial,'Helvetica Neue',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--white);font-family:var(--fb);width:100%;max-width:1920px;margin:0 auto;overflow-x:hidden}
+
+body::before{content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(0,212,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,212,255,0.03) 1px,transparent 1px);
+  background-size:40px 40px;pointer-events:none;z-index:0}
+body::after{content:'';position:fixed;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,0.1) 2px,rgba(0,0,0,0.1) 4px);
+  pointer-events:none;z-index:1}
+.page{position:relative;z-index:2}
+
+/* UTILS */
+.stag{font-family:var(--fm);font-size:9px;letter-spacing:4px;color:var(--cyan);text-transform:uppercase;
+  display:flex;align-items:center;gap:16px;margin-bottom:50px}
+.stag::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(0,212,255,0.4),transparent)}
+.stag-n{background:rgba(0,212,255,0.1);border:1px solid rgba(0,212,255,0.25);padding:3px 8px;font-size:8px}
+.sp{padding:90px 70px}
+.sep{height:1px;background:rgba(0,212,255,0.07)}
+
+.d-xl{font-family:var(--fd);font-size:120px;line-height:.85}
+.d-lg{font-family:var(--fd);font-size:80px;line-height:.88}
+.d-md{font-family:var(--fd);font-size:60px;line-height:.9}
+.d-sm{font-family:var(--fd);font-size:36px;line-height:1}
+.outline{-webkit-text-stroke:1.5px var(--cyan);color:transparent}
+.o-wh{-webkit-text-stroke:1.5px rgba(240,240,240,0.3);color:transparent}
+.cyan{color:var(--cyan)}.orange{color:var(--orange)}.dim{color:var(--dim)}.mid{color:var(--mid)}
+.mono{font-family:var(--fm)}
+.status{display:inline-flex;align-items:center;gap:8px;font-family:var(--fm);font-size:9px;color:#4CAF50;letter-spacing:2px}
+.status::before{content:'';width:5px;height:5px;background:#4CAF50;border-radius:50%;display:inline-block}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.gear{display:inline-block;animation:spin 3s linear infinite;margin-right:6px}
+.blink::before{animation:blink 1.5s infinite}
+
+.dcard{background:var(--grey);border:1px solid rgba(0,212,255,0.12);padding:36px;position:relative}
+.dcard::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--cyan),transparent)}
+.drow{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.05)}
+.drow:last-child{border:none}
+.dkey{font-family:var(--fm);font-size:9px;letter-spacing:2px;color:rgba(0,212,255,0.6);text-transform:uppercase}
+.dval{font-family:var(--fd);font-size:28px;color:var(--white)}
+.dunit{font-family:var(--fm);font-size:9px;color:var(--mid);margin-left:4px}
+
+/* ══ COVER ══ */
+.cover{min-height:100vh;background:var(--black);display:flex;flex-direction:column;justify-content:space-between;padding:50px 70px;position:relative;overflow:hidden}
+.cover-glow{position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 75% 45%,rgba(0,212,255,0.05) 0%,transparent 70%),radial-gradient(ellipse 40% 40% at 15% 85%,rgba(255,69,0,0.06) 0%,transparent 60%);pointer-events:none}
+.reticle{position:absolute;top:50%;right:8%;transform:translate(50%,-50%);width:500px;height:500px;pointer-events:none}
+.ret-co{position:absolute;inset:0;border:1px solid rgba(0,212,255,0.09);border-radius:50%}
+.ret-ci{position:absolute;inset:22%;border:1px solid rgba(0,212,255,0.14);border-radius:50%}
+.ret-cs{position:absolute;inset:44%;border:1px solid rgba(0,212,255,0.2);border-radius:50%}
+.ret-h{position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(0,212,255,0.08);transform:translateY(-50%)}
+.ret-v{position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(0,212,255,0.08);transform:translateX(-50%)}
+.ret-d{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:8px;height:8px;border:1px solid rgba(0,212,255,0.5);border-radius:50%}
+.cover-hdr{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2}
+.cover-badge{font-family:var(--fm);font-size:9px;letter-spacing:3px;color:var(--mid);text-transform:uppercase;border:1px solid rgba(255,255,255,0.08);padding:7px 14px}
+.cover-coords{text-align:right;font-family:var(--fm);font-size:10px;color:rgba(0,212,255,0.5);letter-spacing:1.5px;line-height:2}
+.cover-main{position:relative;z-index:2;margin-top:20px}
+.cover-pre{font-family:var(--fm);font-size:9px;letter-spacing:5px;color:var(--cyan);text-transform:uppercase;display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.cover-pre::before{content:'';width:24px;height:1px;background:var(--cyan);display:inline-block}
+.cover-name{font-family:var(--fd);font-size:148px;line-height:.8;letter-spacing:2px;color:var(--white)}
+.cover-tagline{margin-top:24px;font-family:var(--fm);font-size:13px;color:rgba(0,212,255,0.65);letter-spacing:1px}
+.cover-sub{margin-top:12px;font-family:var(--fm);font-size:11px;letter-spacing:6px;color:rgba(240,240,240,0.4);text-transform:uppercase;display:flex;align-items:center;gap:20px}
+.cover-sub .s{width:4px;height:4px;background:var(--orange);border-radius:50%;display:inline-block}
+.cover-ftr{display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:2}
+.csm{display:flex;gap:28px}
+.csm-i{display:flex;flex-direction:column;gap:4px}
+.csm-v{font-family:var(--fd);font-size:20px;color:var(--white)}
+.csm-l{font-family:var(--fm);font-size:8px;letter-spacing:2px;color:var(--mid);text-transform:uppercase}
+.cover-photo-note{position:relative;z-index:2;font-family:var(--fm);font-size:8px;letter-spacing:1.5px;color:rgba(240,240,240,0.2);margin-top:10px;padding-bottom:14px}
+.cover-bot{position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--orange) 0%,var(--cyan) 55%,transparent 100%)}
+
+/* ══ HERO ══ */
+.hero{padding:90px 70px;background:var(--dark)}
+.hero-g{display:grid;grid-template-columns:1.3fr 1fr;gap:80px;align-items:start}
+.hero-t{font-family:var(--fd);font-size:76px;line-height:.88;color:var(--white);margin-bottom:28px;display:flex;flex-direction:column}
+.hero-t em{font-style:normal;-webkit-text-stroke:1.5px var(--cyan);color:transparent}
+.hero-p{font-size:14px;line-height:1.9;color:var(--dim);max-width:440px;margin-bottom:24px}
+.hero-sig{font-family:var(--fm);font-size:11px;color:rgba(0,212,255,0.65);letter-spacing:.5px;padding:16px 0;border-top:1px solid rgba(0,212,255,0.15);border-bottom:1px solid rgba(0,212,255,0.15);font-style:italic}
+.toc-label{font-family:var(--fm);font-size:9px;letter-spacing:4px;color:var(--cyan);text-transform:uppercase;margin-bottom:12px}
+.toc-row{display:flex;align-items:baseline;gap:16px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.toc-row:last-of-type{border:none}
+.toc-n{font-family:var(--fm);font-size:9px;color:rgba(0,212,255,0.5);letter-spacing:1px;min-width:18px}
+.toc-t{font-family:var(--fd);font-size:13px;text-transform:uppercase;letter-spacing:1px;color:var(--white)}
+.toc-status{display:flex;justify-content:flex-end;align-items:center;gap:10px;padding-top:14px;border-top:1px solid rgba(0,212,255,0.1);margin-top:4px}
+.toc-status .dkey{font-family:var(--fm);font-size:9px;letter-spacing:2px;color:rgba(0,212,255,0.4);text-transform:uppercase}
+
+/* ══ POSITIONNEMENT ══ */
+.pos{padding:90px 70px;background:var(--black)}
+.pos-g{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start}
+.pos-t{font-family:var(--fd);font-size:64px;line-height:.88;color:var(--white);margin-top:8px}
+.pillars{display:flex;gap:2px;margin-bottom:44px}
+.pill{flex:1;background:var(--grey);padding:26px 20px;border-top:2px solid rgba(0,212,255,0.1)}
+.pill.on{border-top-color:var(--cyan);background:rgba(0,212,255,0.04)}
+.pill-n{font-family:var(--fm);font-size:9px;color:rgba(0,212,255,0.4);letter-spacing:2px;margin-bottom:10px}
+.pill-t{font-family:var(--fd);font-size:18px;text-transform:uppercase;letter-spacing:1px}
+.pos-stmt{background:var(--grey);border-left:3px solid var(--cyan);padding:26px 30px;margin-bottom:36px}
+.pos-stmt p{font-family:var(--fm);font-size:13px;color:var(--white);line-height:1.8}
+.pos-stmt .hl{color:var(--cyan);font-size:15px;margin-top:14px;display:block}
+.vals{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.val{background:var(--grey);padding:22px}
+.val-t{font-family:var(--fd);font-size:16px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.val-d{font-size:11px;color:var(--dim);line-height:1.7}
+
+/* ══ HISTOIRE ══ */
+.hist{padding:90px 70px;background:var(--grey)}
+.hist-g{display:grid;grid-template-columns:1fr 1.5fr;gap:80px;align-items:start}
+.hist-t{font-family:var(--fd);font-size:72px;line-height:.85;margin-bottom:28px}
+.hist-t em{font-style:normal;color:var(--orange)}
+.hist-intro{font-size:13px;line-height:1.9;color:var(--dim);border-left:2px solid var(--orange);padding-left:20px}
+.tl-item{display:grid;grid-template-columns:80px 1fr;gap:24px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,0.05);align-items:start}
+.tl-item:last-child{border:none}
+.tl-y{font-family:var(--fm);font-size:9px;color:var(--mid);letter-spacing:1px;padding-top:4px}
+.tl-title{font-family:var(--fd);font-size:16px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.tl-item.ft .tl-title{color:var(--cyan)}
+.tl-d{font-size:11px;color:var(--dim);line-height:1.6}
+
+/* ══ EXPÉDITIONS — CARDS ══ */
+.exp{background:var(--black)}
+.exp-hdr{padding:90px 70px 50px}
+.exp-hg{display:grid;grid-template-columns:1fr auto;align-items:end;margin-bottom:50px}
+.exp-bt{font-family:var(--fd);font-size:96px;line-height:.85}
+.exp-bt em{font-style:normal;-webkit-text-stroke:1.5px var(--cyan);color:transparent;display:block}
+.exp-cnt{font-family:var(--fm);font-size:11px;letter-spacing:3px;color:var(--mid);text-align:right;line-height:2}
+.exp-part{padding:0 70px 14px}
+.exp-part-title{font-family:var(--fm);font-size:9px;letter-spacing:4px;color:var(--cyan);text-transform:uppercase;padding-bottom:14px;border-bottom:1px solid rgba(0,212,255,0.15);margin-bottom:3px}
+.exp-part2{padding:40px 70px 14px}
+.exp-part2-title{font-family:var(--fm);font-size:9px;letter-spacing:4px;color:var(--orange);text-transform:uppercase;padding-bottom:14px;border-bottom:1px solid rgba(255,69,0,0.2);margin-bottom:3px}
+.ecards{display:flex;flex-direction:column;gap:3px;margin-bottom:0}
+.ecard{display:grid;grid-template-columns:280px 1fr;background:var(--grey);overflow:hidden;position:relative;border-left:3px solid transparent}
+.ecard:hover{background:rgba(255,255,255,0.02)}
+.ecard.ec-hero{border-left-color:var(--cyan)}
+.ecard.ec-soft{border-left-color:var(--cyan)}
+.ecard.ec-soft .ecard-title{color:transparent;-webkit-text-stroke:1.5px var(--cyan)}
+.ecard.ec-hot{border-left-color:var(--orange)}
+.ecard-img{width:280px;height:200px;object-fit:cover;filter:saturate(0.72) contrast(1.07);display:block}
+.ecard-empty{width:280px;height:200px;background:var(--grey2);display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--faint)}
+.ecard-body{padding:30px 40px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.ecard-top{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.ecard-year{font-family:var(--fm);font-size:9px;color:var(--mid);letter-spacing:1px}
+.ecard-flag{font-size:16px}
+.ecard-country{font-family:var(--fm);font-size:9px;color:rgba(0,212,255,0.35);letter-spacing:2px;text-transform:uppercase}
+.ecard-title{font-family:var(--fd);font-size:32px;text-transform:uppercase;letter-spacing:.5px;color:var(--white);line-height:1}
+.ecard.ec-hero .ecard-title{color:var(--cyan)}
+.ecard.ec-hot .ecard-title{color:var(--orange)}
+.ecard-desc{font-size:12px;color:var(--dim);line-height:1.8;max-width:600px}
+.ecard-foot{display:flex;align-items:center;gap:14px;margin-top:6px}
+.ecard-stats{font-family:var(--fm);font-size:10px;color:var(--cyan);letter-spacing:1px}
+.ecard-badge{font-family:var(--fm);font-size:8px;letter-spacing:2px;padding:4px 10px;text-transform:uppercase;border:1px solid rgba(0,212,255,0.2);color:var(--mid)}
+.ecard-badge.solo{border-color:var(--cyan);color:var(--cyan)}
+.ecard-badge.arc{border-color:rgba(255,69,0,0.5);color:var(--orange)}
+.ecard-tag{font-family:var(--fm);font-size:8px;letter-spacing:2px;padding:3px 9px;text-transform:uppercase;border:1px solid #00e676;color:#00e676;animation:blink 1.5s infinite}
+
+/* ══ ATHLÈTE ══ */
+.athl{padding:90px 70px;background:var(--dark)}
+.athl-g{display:grid;grid-template-columns:1.2fr 1fr;gap:80px;align-items:start}
+.athl-t{font-family:var(--fd);font-size:72px;line-height:.85;margin-bottom:28px}
+.athl-t .sub{-webkit-text-stroke:1.5px var(--cyan);color:transparent;display:block}
+.athl-p{font-size:13px;line-height:1.9;color:var(--dim);margin-bottom:28px;max-width:440px}
+.dtags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.dtag{font-family:var(--fm);font-size:9px;letter-spacing:2px;padding:6px 13px;border:1px solid rgba(0,212,255,0.2);color:rgba(0,212,255,0.7);text-transform:uppercase}
+.ccard{background:var(--grey);border:1px solid rgba(0,212,255,0.12);padding:34px;position:relative}
+.ccard::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--orange),transparent)}
+.cstats{display:flex;margin-bottom:24px}
+.cs{flex:1;text-align:center;padding:16px;border-right:1px solid rgba(255,255,255,0.05)}
+.cs:last-child{border:none}
+.cs-v{font-family:var(--fd);font-size:44px;line-height:1;display:block;margin-bottom:6px}
+.cs-l{font-family:var(--fm);font-size:8px;letter-spacing:2px;color:var(--mid);text-transform:uppercase}
+.mara{background:rgba(255,69,0,0.08);border:1px solid rgba(255,69,0,0.2);padding:20px 24px;display:flex;justify-content:space-between;align-items:center;margin-top:16px}
+.mara-l{font-family:var(--fm);font-size:9px;letter-spacing:2px;color:var(--orange);text-transform:uppercase;margin-bottom:6px}
+.mara-n{font-family:var(--fd);font-size:18px;text-transform:uppercase;letter-spacing:1px}
+.mara-d{font-family:var(--fm);font-size:10px;color:var(--mid);text-align:right;line-height:1.8}
+
+/* ══ CONTENU ══ */
+.cont{padding:90px 70px;background:var(--dark)}
+.cont-g{display:grid;grid-template-columns:1fr 2fr;gap:80px;align-items:start}
+.cont-t{font-family:var(--fd);font-size:60px;line-height:.88;margin-bottom:20px}
+.cont-p{font-size:13px;line-height:1.9;color:var(--dim)}
+.fmts{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-bottom:24px}
+.fmt{background:var(--black);padding:26px;border-top:1px solid rgba(0,212,255,0.1)}
+.fmt.on{border-top-color:var(--cyan);background:rgba(0,212,255,0.03)}
+.fmt-i{font-family:var(--fm);font-size:10px;color:var(--cyan);letter-spacing:2px;margin-bottom:12px}
+.fmt-n{font-family:var(--fd);font-size:17px;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.fmt-d{font-size:11px;color:var(--dim);line-height:1.7}
+.prod{background:var(--black);border:1px solid rgba(255,69,0,0.2);padding:26px;position:relative}
+.prod::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,var(--orange),transparent)}
+.prod-s{display:flex;align-items:center;gap:10px;font-family:var(--fm);font-size:9px;color:var(--orange);letter-spacing:3px;text-transform:uppercase;margin-bottom:14px}
+.prod-s::before{content:'';width:6px;height:6px;background:var(--orange);border-radius:50%;animation:blink 1.5s infinite}
+.prod-n{font-family:var(--fd);font-size:22px;text-transform:uppercase;letter-spacing:1px;margin-bottom:20px}
+.prod-d{font-size:11px;color:var(--dim);line-height:1.7}
+
+/* ══ OFFRES ══ */
+.offres{padding:90px 70px;background:var(--black)}
+.offres-tt{font-family:var(--fd);font-size:80px;line-height:.85;margin-bottom:28px}
+.offres-tt em{font-style:normal;-webkit-text-stroke:1.5px var(--cyan);color:transparent;display:block}
+.offres-intro{font-family:var(--fm);font-size:11px;color:var(--mid);letter-spacing:1px;margin-bottom:32px}
+.offres-g{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.ocard{display:grid;grid-template-columns:340px 1fr;overflow:hidden;background:var(--grey);position:relative}
+.ocard:nth-child(1){border-left:3px solid var(--cyan)}
+.ocard:nth-child(2){border-left:3px solid rgba(0,212,255,0.5)}
+.ocard:nth-child(3){border-left:3px solid rgba(0,212,255,0.25)}
+.ocard:nth-child(4){border-left:3px solid var(--orange)}
+.ocard-bg{width:340px;height:100%;object-fit:cover;filter:saturate(0.75) contrast(1.08);display:block;min-height:220px}
+.ocard-body{padding:32px 40px;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.onum{font-family:var(--fm);font-size:9px;color:var(--cyan);letter-spacing:3px}
+.oname{font-family:var(--fd);font-size:22px;text-transform:uppercase;letter-spacing:.5px;color:var(--white);line-height:1.05}
+.ocard:nth-child(4) .oname{color:var(--orange)}
+.olist{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.onum{font-family:var(--fd);font-size:48px;color:rgba(0,212,255,0.15);line-height:1;margin-bottom:14px}
+.oname{font-family:var(--fd);font-size:16px;text-transform:uppercase;letter-spacing:1px;line-height:1.2;margin-bottom:16px}
+.olist{list-style:none}
+.olist li{font-family:var(--fm);font-size:10px;color:var(--dim);padding:7px 0;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;gap:10px;align-items:flex-start;line-height:1.5}
+.olist li::before{content:'—';color:var(--cyan);flex-shrink:0}
+.olist li:last-child{border:none}
+
+/* ══ DIFF ══ */
+.diff{padding:90px 70px;background:var(--dark)}
+.diff-g{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.diff-q{font-family:var(--fd);font-size:52px;line-height:.9;margin-bottom:28px}
+.diff-q em{font-style:normal;-webkit-text-stroke:1.5px var(--cyan);color:transparent;display:block}
+.diff-sub{font-size:14px;color:var(--dim);line-height:1.9;border-left:2px solid var(--orange);padding-left:20px}
+.dpts{display:flex;flex-direction:column;gap:2px}
+.dpt{background:var(--grey);padding:20px 26px;display:flex;align-items:flex-start;gap:18px;border-left:2px solid transparent}
+.dpt.on{border-left-color:transparent}
+.dpt-i{font-family:var(--fm);font-size:10px;color:var(--cyan);width:28px;flex-shrink:0;padding-top:3px}
+.dpt-t{font-family:var(--fd);font-size:16px;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.dpt-s{font-size:11px;color:var(--dim);line-height:1.6}
+
+/* ══ AUDIENCE ══ */
+.aud{padding:90px 70px;background:var(--dark)}
+.aud-top{margin-bottom:60px}
+.aud-tt{font-family:var(--fd);font-size:80px;line-height:.85;margin-bottom:24px}
+.aud-note{font-family:var(--fm);font-size:11px;color:var(--mid);max-width:600px;line-height:1.9;letter-spacing:1px}
+.qr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.qr-card{background:var(--grey);padding:48px 36px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center;transition:transform .3s}
+.qr-card:hover{transform:translateY(-4px)}
+.qr-label{font-family:var(--fm);font-size:10px;letter-spacing:4px;color:rgba(0,212,255,0.5);text-transform:uppercase}
+.qr-placeholder{width:160px;height:160px;background:var(--white);display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-size:14px;color:var(--dark);letter-spacing:2px}
+.qr-handle{font-family:var(--fd);font-size:18px;color:var(--white);letter-spacing:1px}
+.qr-status{font-family:var(--fm);font-size:9px;letter-spacing:2px;text-transform:uppercase}
+.qr-status.actif{color:#00e676}
+.qr-status.construction{color:var(--mid)}
+.plats{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.plat{background:var(--black);padding:40px;border-bottom:2px solid rgba(0,212,255,0.15)}
+.plat.wip{background:rgba(0,212,255,0.03);border-bottom-color:rgba(0,212,255,0.08)}
+.plat.yt{border-bottom-color:rgba(255,69,0,0.3)}
+.plat-nm{font-family:var(--fm);font-size:9px;letter-spacing:4px;color:rgba(0,212,255,0.5);text-transform:uppercase;margin-bottom:28px;display:flex;justify-content:space-between;align-items:center}
+.plat.wip .plat-nm{color:rgba(0,212,255,0.25)}
+.plat.yt .plat-nm{color:rgba(255,69,0,0.5)}
+.plat-big{font-family:var(--fd);font-size:64px;color:var(--cyan);line-height:1;margin-bottom:6px}
+.plat.wip .plat-big{color:rgba(0,212,255,0.12);font-size:40px}
+.plat.yt .plat-big{color:rgba(0,212,255,0.12);font-size:40px}
+.blink-orange{animation:blink 1.2s infinite;color:var(--orange)}
+.plat-lbl{font-family:var(--fm);font-size:9px;letter-spacing:2px;color:var(--mid);text-transform:uppercase;margin-bottom:22px}
+.psub{display:flex;flex-direction:column;gap:0}
+.psub-r{display:flex;justify-content:space-between;font-family:var(--fm);font-size:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
+.psub-r:last-child{border:none}
+.psub-k{color:var(--mid)}.psub-v{color:var(--white)}
+
+/* ══ AI ══ */
+.ai{padding:90px 70px;background:var(--black);position:relative;overflow:hidden}
+.ai-bg{position:absolute;font-family:var(--fd);font-size:320px;color:rgba(0,212,255,0.02);right:-20px;top:50%;transform:translateY(-50%);pointer-events:none;letter-spacing:-10px}
+.ai-g{display:grid;grid-template-columns:1.5fr 1fr;gap:80px;align-items:center;position:relative;z-index:2}
+.ai-t{font-family:var(--fd);font-size:70px;line-height:.85;margin-bottom:28px}
+.ai-p{font-size:14px;line-height:1.9;color:var(--dim);margin-bottom:28px}
+.aitags{display:flex;flex-wrap:wrap;gap:10px}
+.aitag{font-family:var(--fm);font-size:9px;letter-spacing:2px;padding:7px 14px;background:rgba(0,212,255,0.05);border:1px solid rgba(0,212,255,0.2);color:var(--cyan);text-transform:uppercase}
+.ai-badge{background:var(--grey);border:1px solid rgba(0,212,255,0.15);padding:36px;position:relative}
+.ai-badge::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--cyan),transparent)}
+.ai-bl{font-family:var(--fm);font-size:9px;letter-spacing:3px;color:var(--cyan);text-transform:uppercase;margin-bottom:18px}
+.ai-bm{font-family:var(--fd);font-size:28px;line-height:1.2;margin-bottom:20px}
+.ai-bi{display:flex;flex-direction:column;gap:10px}
+.ai-bii{font-family:var(--fm);font-size:10px;color:var(--mid);display:flex;gap:10px;line-height:1.6}
+.ai-bii::before{content:'→';color:var(--cyan);flex-shrink:0}
+
+/* ══ FUTURS ══ */
+.fut{padding:90px 70px;background:var(--dark)}
+.fut-t{font-family:var(--fd);font-size:80px;line-height:.85;margin-bottom:60px}
+.fut-t em{font-style:normal;-webkit-text-stroke:1.5px var(--cyan);color:transparent;display:block}
+.fut-g{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:24px}
+.fcard{background:var(--grey);padding:36px;position:relative;overflow:hidden}
+.fcard:nth-child(1){border-top:2px solid var(--orange)}
+.fcard:nth-child(2){border-top:2px solid rgba(0,212,255,0.5)}
+.fcard:nth-child(3){border-top:2px solid rgba(0,212,255,0.25)}
+.fc-s{font-family:var(--fm);font-size:9px;color:var(--mid);letter-spacing:3px;margin-bottom:18px}
+.fc-n{font-family:var(--fd);font-size:26px;text-transform:uppercase;letter-spacing:1px;line-height:1;margin-bottom:8px}
+.fc-m{font-family:var(--fm);font-size:10px;color:var(--cyan);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px}
+.fc-d{font-size:11px;color:var(--dim);line-height:1.7}
+.fc-bg{position:absolute;bottom:-10px;right:-5px;font-family:var(--fd);font-size:100px;color:rgba(255,255,255,0.02);line-height:1;pointer-events:none}
+.box-row{background:rgba(255,69,0,0.05);border:1px solid rgba(255,69,0,0.15);padding:24px 36px;display:flex;justify-content:space-between;align-items:center}
+.brl{font-family:var(--fm);font-size:9px;letter-spacing:3px;color:var(--orange);text-transform:uppercase;margin-bottom:6px}
+.brn{font-family:var(--fd);font-size:20px;text-transform:uppercase;letter-spacing:1px}
+.brs{font-family:var(--fm);font-size:10px;color:var(--orange);letter-spacing:2px;display:flex;align-items:center;gap:8px}
+.brs::before{content:'';width:6px;height:6px;background:var(--orange);border-radius:50%;animation:blink 1.5s infinite}
+
+/* ══ CONTACT ══ */
+.ctct{padding:90px 70px 60px;background:var(--black);position:relative;overflow:hidden;min-height:620px}
+.ctct-glow{position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 80% 50%,rgba(0,212,255,0.04) 0%,transparent 70%),radial-gradient(ellipse 40% 60% at 10% 80%,rgba(255,69,0,0.05) 0%,transparent 60%);pointer-events:none}
+.ctct-g{display:grid;grid-template-columns:2fr 1fr;gap:0;align-items:stretch;position:relative;z-index:2}
+.ctct-tt{font-family:var(--fd);font-size:80px;line-height:.85;margin-bottom:28px;white-space:nowrap}
+.ctct-tt em{font-style:normal;-webkit-text-stroke:1.5px var(--cyan);color:transparent;display:block}
+.ctct-p{font-size:14px;line-height:1.9;color:var(--dim);max-width:600px}
+.clinks{display:flex;flex-direction:column;border:1px solid rgba(0,212,255,0.1)}
+.clink{display:flex;justify-content:space-between;align-items:center;padding:24px 28px;border-bottom:1px solid rgba(255,255,255,0.05)}
+.clink:last-child{border:none}
+.clink:hover{background:rgba(0,212,255,0.03)}
+.cl-p{font-family:var(--fm);font-size:9px;letter-spacing:3px;color:rgba(0,212,255,0.5);text-transform:uppercase}
+.cl-h{font-family:var(--fd);font-size:20px;letter-spacing:1px}
+.ctct-socials{display:flex;flex-direction:column;gap:0;margin-top:36px;border-top:1px solid rgba(0,212,255,0.12);max-width:480px}
+.ctct-soc{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.04);cursor:default;transition:padding-left .2s}
+.ctct-soc:hover{padding-left:8px}
+.ctct-soc-soon{opacity:0.5}
+.ctct-soc-p{font-family:var(--fm);font-size:9px;letter-spacing:3px;color:rgba(0,212,255,0.45);text-transform:uppercase}
+.ctct-soc-h{font-family:var(--fd);font-size:18px;letter-spacing:1px;color:var(--white)}
+.ctct-ft{margin-top:60px;text-align:center;font-family:var(--fm);font-size:10px;letter-spacing:4px;color:var(--mid);text-transform:uppercase;position:relative;z-index:2}
+.fbar{padding:22px 70px;background:var(--grey);display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(0,212,255,0.08)}
+.fbar-n{font-family:var(--fm);font-size:9px;letter-spacing:3px;color:var(--mid);text-transform:uppercase}
+
+/* ══ INTERACTIVE LAYER ══ */
+
+/* Boot */
+#boot{position:fixed;inset:0;background:var(--black);z-index:9999;display:flex;align-items:center;justify-content:center;transition:opacity .9s ease,visibility .9s ease}
+#boot.off{opacity:0;visibility:hidden;pointer-events:none}
+#boot-w{width:440px}
+#boot-logo{font-family:var(--fd);font-size:50px;line-height:.88;letter-spacing:3px;margin-bottom:36px}
+#boot-logo .bs{-webkit-text-stroke:1.5px var(--cyan);color:transparent;display:block}
+#boot-log{font-family:var(--fm);font-size:10px;color:rgba(0,212,255,0.65);letter-spacing:1.5px;line-height:2.3;min-height:96px;margin-bottom:22px}
+.bl{display:block;opacity:0;animation:blin .12s ease forwards}
+@keyframes blin{to{opacity:1}}
+#boot-track{height:1px;background:rgba(0,212,255,0.08);position:relative;margin-bottom:10px}
+#boot-fill{position:absolute;left:0;top:0;height:100%;width:0;background:var(--cyan);box-shadow:0 0 12px var(--cyan);transition:width .06s linear}
+#boot-pct{font-family:var(--fm);font-size:8px;letter-spacing:3px;color:rgba(0,212,255,0.3);text-align:right}
+
+/* Cursor */
+body{cursor:none}
+#crs{position:fixed;pointer-events:none;z-index:9990;transform:translate(-50%,-50%);top:-100px;left:-100px}
+#crs svg{display:block}
+#crs-ring{position:fixed;pointer-events:none;z-index:9989;width:36px;height:36px;border:1px solid rgba(0,212,255,0.2);border-radius:50%;transform:translate(-50%,-50%);top:-100px;left:-100px;transition:width .2s ease,height .2s ease,border-color .2s ease}
+#crs-ring.xl{width:58px;height:58px;border-color:rgba(0,212,255,0.45)}
+
+/* Nav HUD */
+#hnav{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:500;display:flex;flex-direction:column;gap:10px;opacity:0;transition:opacity .6s ease}
+#hnav.vis{opacity:1}
+.hn{width:5px;height:5px;border-radius:50%;border:1px solid rgba(0,212,255,0.2);cursor:pointer;transition:all .25s ease;position:relative}
+.hn:hover,.hn.on{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.hn::before{content:attr(data-l);position:absolute;right:14px;top:50%;transform:translateY(-50%);font-family:var(--fm);font-size:7px;letter-spacing:2px;color:rgba(0,212,255,0.5);white-space:nowrap;opacity:0;transition:opacity .2s ease;text-transform:uppercase;pointer-events:none}
+.hn:hover::before{opacity:1}
+
+/* Scroll Reveals */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.rv.rh{transform:translateX(-26px)}.rv.rr{transform:translateX(26px)}.rv.rs{transform:scale(.96) translateY(10px)}
+.rv.in{opacity:1!important;transform:none!important}
+.rv.d1{transition-delay:.05s}.rv.d2{transition-delay:.12s}.rv.d3{transition-delay:.19s}
+.rv.d4{transition-delay:.26s}.rv.d5{transition-delay:.33s}.rv.d6{transition-delay:.4s}
+.rv.d7{transition-delay:.47s}.rv.d8{transition-delay:.54s}
+
+/* Enhanced Hovers */
+.erow{transition:background .25s ease,padding-left .3s ease}
+.erow:not(.hero):not(.hot):hover{padding-left:78px}
+.ocard{transition:transform .3s ease,box-shadow .3s ease}
+.ocard:hover{transform:translateY(-6px);box-shadow:0 16px 40px rgba(0,0,0,0.5)}
+.pill{transition:background .2s ease,border-top-color .2s ease}
+.pill:hover{background:rgba(0,212,255,0.06);border-top-color:var(--cyan)!important}
+.plat{transition:transform .3s ease}
+.plat:hover{transform:translateY(-4px)}
+.fcard{transition:transform .3s ease,box-shadow .3s ease}
+.fcard:hover{transform:translateY(-5px);box-shadow:0 12px 36px rgba(0,0,0,0.4)}
+.dpt{transition:background .2s ease,border-left-color .2s ease,padding-left .2s ease}
+.dpt:hover{background:rgba(0,212,255,0.04);border-left-color:var(--cyan)!important;padding-left:30px}
+.val{transition:background .2s ease}
+.val:hover{background:rgba(0,212,255,0.04)}
+.dcard{transition:box-shadow .3s ease}
+.dcard:hover{box-shadow:0 0 0 1px rgba(0,212,255,0.18),0 12px 40px rgba(0,0,0,0.3)}
+.clink{transition:background .2s ease,padding-left .2s ease}
+.clink:hover{padding-left:36px}
+.cover-name{transition:text-shadow .06s ease,transform .06s ease}
+
+/* ── PHOTO INTEGRATION ── */
+.photo-overlay{position:relative;background-size:cover;background-position:center}
+.photo-overlay::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none}
+.photo-overlay > *{position:relative;z-index:2}
+.cover.photo-overlay::before{background:linear-gradient(105deg,rgba(6,6,8,0.88) 45%,rgba(6,6,8,0.55) 100%)}
+.hero.photo-overlay::before{background:rgba(6,6,8,0.82)}
+.offres.photo-overlay::before{background:rgba(6,6,8,0.90)}
+.aud.photo-overlay::before{background:rgba(6,6,8,0.83)}
+.pcard{width:100%;height:100%;object-fit:cover;object-position:center top;filter:saturate(0.75) contrast(1.05);display:block}
+.exp-thumb{width:80px;min-width:80px;height:54px;object-fit:cover;border:1px solid rgba(0,212,255,0.2);filter:saturate(0.6) contrast(1.1)}
+.exp-thumb-empty{width:80px;min-width:80px;height:54px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.04)}
+/* Cover right photo panel */
+.cover-right-photo{position:absolute;top:0;right:0;width:420px;height:100%;overflow:hidden;pointer-events:none;z-index:1}
+.cover-right-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,6,8,1) 0%,rgba(6,6,8,0.35) 45%,rgba(6,6,8,0.05) 100%);z-index:1}
+.cover-right-photo img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:saturate(0.65) contrast(1.08);display:block}
+/* Histoire portrait */
+.hist-photo-wrap{width:100%;overflow:hidden;border:1px solid rgba(0,212,255,0.15);margin-top:24px;position:relative}
+.hist-photo-wrap img{width:100%;height:auto;display:block}
+.hist-photo-wrap::after{content:'';position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(transparent,rgba(26,26,31,0.9));z-index:1}
+/* Athlète photo (boxeur) */
+.athlete-photo-wrap{height:520px;overflow:hidden;border-top:2px solid var(--orange);position:relative;margin-top:16px}
+.athlete-photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:center 20%;filter:grayscale(25%) contrast(1.1) saturate(0.8);display:block}
+/* Running finish photo */
+.running-wrap{width:100%;height:620px;overflow:hidden;border:1px solid rgba(0,212,255,0.15);position:relative;margin-top:20px}
+.running-wrap img{width:100%;height:calc(100% + 40px);display:block;object-fit:cover;object-position:center bottom;margin-top:-40px;filter:saturate(0.78) contrast(1.06)}
+.running-wrap::after{content:'';position:absolute;bottom:0;left:0;right:0;height:56px;background:linear-gradient(transparent,rgba(12,12,18,0.88));z-index:1}
+.running-label{position:absolute;bottom:12px;left:14px;font-family:var(--fm);font-size:8px;letter-spacing:2px;color:rgba(0,212,255,0.65);text-transform:uppercase;z-index:2}
+/* Production card wide layout */
+.prod-wide{display:grid;grid-template-columns:1.3fr 1fr;gap:0;margin-top:36px;padding:0!important}
+.prod-left{padding:34px}
+.prod-right{position:relative;overflow:hidden;min-height:260px}
+.prod-right img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(0.65) contrast(1.05);display:block}
+.prod-right::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0.55) 0%,rgba(0,0,0,0.1) 60%,transparent 100%);z-index:1}
+/* Contact right photo panel */
+.ctct-right-photo{position:relative;overflow:hidden;min-height:420px}
+.ctct-right-photo > .pcard{width:100%;height:calc(100% + 120px);object-fit:cover;object-position:center bottom;display:block;margin-top:-120px;filter:saturate(0.7) contrast(1.08);z-index:0}
+.ctct-right-photo .clinks{background:rgba(6,6,8,0.85);border-top:1px solid rgba(0,212,255,0.15)}
+.ctct-right-photo-inner{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:flex-end}
+
+/* ══ RESPONSIVE ══ */
+
+/* Large desktop : padding augmenté */
+@media(min-width:1600px){
+  .cover,.hero,.hist,.exp,.athl,.cont,.offres,.diff,.aud,.ai,.fut,.ctct{padding-left:clamp(70px,6vw,140px);padding-right:clamp(70px,6vw,140px)}
+  .cover{padding-left:clamp(70px,6vw,140px);padding-right:clamp(70px,6vw,140px)}
+}
+
+/* Laptop moyen (900–1200px) */
+@media(max-width:1200px){
+  body{font-size:14px}
+  .cover,.hero,.hist,.exp,.athl,.cont,.offres,.diff,.aud,.ai,.fut,.ctct{padding:70px 50px}
+  .cover-t{font-size:clamp(60px,8vw,110px)}
+  .hist-t,.athl-t,.cont-t,.diff-q,.fut-t{font-size:clamp(40px,6vw,72px)}
+  .hist-g,.athl-g,.cont-g,.diff-g,.ctct-g{gap:40px}
+  .offres-g{grid-template-columns:repeat(2,1fr)}
+  .ecards{grid-template-columns:1fr}
+  .plats{grid-template-columns:repeat(3,1fr)}
+  .ecard-img{width:220px;height:160px}
+}
+
+/* Tablette (600–900px) */
+@media(max-width:900px){
+  .cover,.hero,.hist,.exp,.athl,.cont,.offres,.diff,.aud,.ai,.fut,.ctct{padding:50px 30px}
+  .cover-g{grid-template-columns:1fr;min-height:auto}
+  .cover-right{display:none}
+  .cover-t{font-size:clamp(50px,10vw,90px)}
+  .hist-g,.athl-g,.cont-g,.diff-g,.ctct-g{grid-template-columns:1fr;gap:32px}
+  .hist-photo-wrap{max-height:300px}
+  .offres-g{grid-template-columns:1fr}
+  .ocard{min-height:280px}
+  .plats{grid-template-columns:1fr}
+  .ecards{grid-template-columns:1fr}
+  .ecard{flex-direction:column}
+  .ecard-img{width:100%;height:200px}
+  .fmts{grid-template-columns:1fr 1fr}
+  .athl-t,.hist-t{font-size:clamp(36px,8vw,60px)}
+  .diff-q{font-size:clamp(32px,7vw,56px)}
+  .dpts{gap:0}
+  .stag{margin-bottom:30px}
+  .csm{grid-template-columns:repeat(3,1fr)}
+}
+
+/* Mobile (< 600px) */
+@media(max-width:600px){
+  .cover,.hero,.hist,.exp,.athl,.cont,.offres,.diff,.aud,.ai,.fut,.ctct{padding:40px 20px}
+  .cover-t{font-size:clamp(40px,12vw,70px)}
+  .csm{grid-template-columns:1fr 1fr}
+  .fmts{grid-template-columns:1fr}
+  .hero-g{grid-template-columns:1fr}
+  .plats{grid-template-columns:1fr}
+  .ecards{grid-template-columns:1fr}
+  .offres-g{grid-template-columns:1fr}
+  .exp-bt{font-size:clamp(28px,8vw,50px)}
+}
+</style>
+</head>
+<body>
+
+<!-- BOOT TERMINAL -->
+<div id="boot">
+  <div id="boot-w">
+    <div id="boot-logo">SIGNAL<span class="bs">IN THE DARK</span></div>
+    <div id="boot-log"></div>
+    <div id="boot-track"><div id="boot-fill"></div></div>
+    <div id="boot-pct">0%</div>
+  </div>
+</div>
+
+<!-- CURSOR HUD -->
+<div id="crs">
+  <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+    <line x1="11" y1="0" x2="11" y2="8" stroke="rgba(0,212,255,.85)" stroke-width="1"/>
+    <line x1="11" y1="14" x2="11" y2="22" stroke="rgba(0,212,255,.85)" stroke-width="1"/>
+    <line x1="0" y1="11" x2="8" y2="11" stroke="rgba(0,212,255,.85)" stroke-width="1"/>
+    <line x1="14" y1="11" x2="22" y2="11" stroke="rgba(0,212,255,.85)" stroke-width="1"/>
+    <circle cx="11" cy="11" r="1.5" fill="rgba(0,212,255,.9)"/>
+  </svg>
+</div>
+<div id="crs-ring"></div>
+
+<!-- NAV HUD -->
+<nav id="hnav"></nav>
+
+<div class="page">
+
+<!-- ══ COVER ══ -->
+<section id="s-cover" class="cover photo-overlay" style="background-image:url(assets/cover-bg.jpg)">
+  <div class="cover-glow"></div>
+  <div class="cover-right-photo">
+    <img src="assets/cover-right.jpg" alt="">
+  </div>
+  <div class="cover-hdr">
+    <div class="cover-badge">MEDIA KIT — 2026</div>
+    <div class="cover-coords">LAT: 68.3540° N<br>LON: 18.8313° E<br>ALT: 1143 M<br><span style="color:#4CAF50">STATUS: ACTIVE</span></div>
+  </div>
+  <div class="cover-main">
+    <div class="cover-pre">[ AI SPECIALIST ]</div>
+    <div class="cover-name">
+      ENZO<br><span class="outline">PARMÉ</span>
+    </div>
+    <div class="cover-tagline">"Vos produits éprouvés en conditions extrêmes."</div>
+    <div class="cover-sub">Athlète Hybride <span class="s"></span> Explorateur <span class="s"></span> Réalisateur</div>
+  </div>
+  <div class="cover-ftr">
+    <div class="csm">
+      <div class="csm-i"><span class="csm-v">7</span><span class="csm-l">Aventures</span></div>
+      <div class="csm-i"><span class="csm-v">1000+</span><span class="csm-l">km terrain</span></div>
+      <div class="csm-i"><span class="csm-v">-25°/+43°</span><span class="csm-l">Temp. extrêmes</span></div>
+      <div class="csm-i"><span class="csm-v" data-count="15" data-suffix="V">15V</span><span class="csm-l">Combats</span></div>
+      <div class="csm-i"><span class="csm-v">1</span><span class="csm-l">Marathon</span></div>
+    </div>
+    <div class="status mono blink">SIGNAL TRANSMIS — 2026</div>
+  </div>
+  <div class="cover-photo-note">[Toutes les images sont de réelles photographies.]</div>
+  <div class="cover-bot"></div>
+</section>
+
+<!-- ══ HERO ══ -->
+<section id="s-hero" class="hero photo-overlay" style="background-image:url(assets/hero-bg.jpg)">
+  <div class="stag"><span class="stag-n">01</span>// HERO STATEMENT</div>
+  <div class="hero-g">
+    <div>
+      <div class="hero-t"><span>DES TERRAINS</span><span>EXTRÊMES</span><em>AUX</em><span>COMPÉTITIONS</span></div>
+      <div class="hero-p">Je crée du contenu immersif qui met en valeur les marques dans des conditions réelles, sans aucune mise en scène. Une immersion totale dans les environnements les plus exigeants de la planète ou lors d'épreuves sportives. Ce que je documente, aucun studio ne peut le reproduire.</div>
+      <div class="hero-sig">"Environnements exigeants. Immersion totale."</div>
+    </div>
+    <div>
+      <div class="dcard">
+        <div class="toc-label">SOMMAIRE</div>
+        <div class="toc-row"><span class="toc-n">01</span><span class="toc-t">Hero Statement</span></div>
+        <div class="toc-row"><span class="toc-n">02</span><span class="toc-t">Univers & Histoire</span></div>
+        <div class="toc-row"><span class="toc-n">03</span><span class="toc-t">Carnets de Mission</span></div>
+        <div class="toc-row"><span class="toc-n">04</span><span class="toc-t">Athlète Hybride</span></div>
+        <div class="toc-row"><span class="toc-n">05</span><span class="toc-t">Contenu & Production</span></div>
+        <div class="toc-row"><span class="toc-n">06</span><span class="toc-t">Offres Partenariats</span></div>
+        <div class="toc-row"><span class="toc-n">07</span><span class="toc-t">Différenciation</span></div>
+        <div class="toc-row"><span class="toc-n">08</span><span class="toc-t">Audience & Impact</span></div>
+        <div class="toc-row"><span class="toc-n">09</span><span class="toc-t">Expertise & Avantage</span></div>
+        <div class="toc-row"><span class="toc-n">10</span><span class="toc-t">Prochaines Missions</span></div>
+        <div class="toc-row"><span class="toc-n">11</span><span class="toc-t">Devenons Partenaires</span></div>
+        <div class="toc-status"><span class="dkey">Statut</span><span class="status mono blink">EN MISSION</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ══ HISTOIRE ══ -->
+<section id="s-hist" class="hist">
+  <div class="stag"><span class="stag-n">03</span>// UNIVERS & HISTOIRE</div>
+  <div class="hist-g">
+    <div>
+      <div class="hist-t">AUX<br><em>ORIGINES</em></div>
+      <div class="hist-intro">Depuis toujours, l'inconnu m'attire plus que la sécurité. Très jeune, j'aimais me perdre. J'ai compris tôt que les plus belles aventures ne se planifient pas. Elles arrivent à ceux qui restent disponibles pour elles.</div>
+      <div class="hist-photo-wrap">
+        <img class="pcard" src="assets/histoire-portrait.jpg" alt="">
+      </div>
+    </div>
+    <div>
+      <div class="tl-item"><div class="tl-y">Ma Jeunesse</div><div><div class="tl-title">Né curieux</div><div class="tl-d">Depuis toujours, les chemins non tracés m'attirent plus que les routes balisées. L'inconnu est mon moteur. L'inconfort mon terrain d'expression.</div></div></div>
+      <div class="tl-item"><div class="tl-y">13 ans</div><div><div class="tl-title">Sapeur Pompier</div><div class="tl-d">Fasciné par mon beau-père, ancien de la brigade de Paris, je m'engage comme Jeune Sapeur Pompier de mes 13 à 17 ans, avant de devenir Sapeur Pompier Volontaire.</div></div></div>
+      <div class="tl-item ft"><div class="tl-y">Compét.</div><div><div class="tl-title">Athlétisme & Sports de Combat</div><div class="tl-d">Compétitions d'escalade et d'athlétisme avant d'entamer une carrière amateur en boxe thaïlandaise et anglaise. Sacré champion régional 5 fois dans chacune des disciplines. 15 victoires dont 13 KO. En parallèle, j'enchaîne trails et courses d'obstacles longue distance.</div></div></div>
+      <div class="tl-item"><div class="tl-y">Pivot</div><div><div class="tl-title">Blessures → Exploration</div><div class="tl-d">À la suite de blessures et d'opérations en série, je dois stopper les combats. La marche devient mon seul exutoire et très vite une nouvelle quête de dépassement personnel.</div></div></div>
+      <div class="tl-item ft"><div class="tl-y">2020 →</div><div><div class="tl-title">L'Étincelle</div><div class="tl-d">Des premières randonnées, je bascule très vite vers des treks engagés, puis vers les grandes aventures en solitaire, en autonomie totale.</div></div></div>
+      <div class="tl-item"><div class="tl-y">2026</div><div><div class="tl-title">Professionnalisation</div><div class="tl-d">Je décide de professionnaliser mon contenu, en mettant à contribution mes compétences en Intelligence Artificielle et en montage. Mon objectif : vivre de ma passion, entouré de partenaires de qualité qui s'engageront à mes côtés pour mes prochaines aventures.</div></div></div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:24px;padding-bottom:8px">
+        <img src="assets/arch-boxe1.jpg" alt="Boxe" style="width:180px;height:180px;object-fit:contain;background:#1a1a1f;border:1px solid rgba(0,212,255,0.1);display:block">
+        <img src="assets/arch-boxe2.jpg" alt="Boxe" style="width:180px;height:180px;object-fit:contain;background:#1a1a1f;border:1px solid rgba(0,212,255,0.1);display:block">
+        <img src="assets/arch-trail.jpg" alt="Trail" style="width:180px;height:180px;object-fit:contain;background:#1a1a1f;border:1px solid rgba(0,212,255,0.1);display:block">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ EXPÉDITIONS ══ -->
+<section id="s-exp" class="exp">
+  <div class="exp-hdr">
+    <div class="stag"><span class="stag-n">03</span>// CARNETS DE MISSION</div>
+    <div class="exp-hg">
+      <div class="exp-bt">CARNETS<br><em>DE MISSION</em></div>
+      <div class="exp-cnt">07 aventures<br>1000+ km cumulés<br>2020 → 2026</div>
+    </div>
+  </div>
+
+  <div class="exp-part">
+    <div class="exp-part-title">// PREMIÈRES TRACES — 2020 · 2024</div>
+  </div>
+  <div class="ecards">
+    <div class="ecard">
+      <img class="ecard-img" src="assets/exp-ecrins.jpg" alt="Écrins">
+      <div class="ecard-body">
+        <div class="ecard-top"><span class="ecard-year">2020</span><span class="ecard-flag">🇫🇷</span><span class="ecard-country">Alpes · France</span></div>
+        <div class="ecard-title">Parc des Écrins</div>
+        <div class="ecard-desc">Première grande aventure en binôme avec mon beau-père. Naissance d'une passion dans les montagnes des Alpes.</div>
+        <div class="ecard-foot"><span class="ecard-stats">70 KM · 4 JOURS · 4K D+</span></div>
+      </div>
+    </div>
+    <div class="ecard">
+      <img class="ecard-img" src="assets/exp-gr34.jpg" alt="GR 34">
+      <div class="ecard-body">
+        <div class="ecard-top"><span class="ecard-year">2022</span><span class="ecard-flag">🇫🇷</span><span class="ecard-country">Bretagne · France</span></div>
+        <div class="ecard-title">GR 34</div>
+        <div class="ecard-desc">Notre deuxième aventure sur le mythique sentier côtier breton. Je commence à ressentir l'appel de la durée et de la distance.</div>
+        <div class="ecard-foot"><span class="ecard-stats">120 KM · 5 JOURS</span></div>
+      </div>
+    </div>
+    <div class="ecard ec-soft">
+      <img class="ecard-img" src="assets/exp-cevennes2.jpg" alt="Cévennes">
+      <div class="ecard-body">
+        <div class="ecard-top"><span class="ecard-year">2024</span><span class="ecard-flag">🇫🇷</span><span class="ecard-country">Occitanie · France</span></div>
+        <div class="ecard-title">Traversée des Cévennes</div>
+        <div class="ecard-desc">Dernière aventure avec mon binôme. Canicule extrême, parfois sans ombre sur plusieurs km. Une épreuve mentale et physique aussi rude que magnifique.</div>
+        <div class="ecard-foot"><span class="ecard-stats">150 KM · 7 JOURS · 5K D+</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="exp-part2">
+    <div class="exp-part2-title">// AU-DELÀ — 2025 · 2026</div>
+  </div>
+  <div class="ecards">
+    <div class="ecard">
+      <img class="ecard-img" src="assets/exp-suisse2.jpg" alt="Dent de Jaman">
+      <div class="ecard-body">
+        <div class="ecard-top"><span class="ecard-year">AVR 2025</span><span class="ecard-flag">🇨🇭</span><span class="ecard-country">Alpes Suisses · Suisse</span></div>
+        <div class="ecard-title">Ascension de la Dent de Jaman</div>
+        <div class="ecard-desc">Ascension en autonomie avec nuits en températures négatives. Entraînement avant le premier grand trek solo.</div>
+        <div class="ecard-foot"><span class="ecard-stats">40 KM · 2 JOURS · 1K D+ · -5°C</span><span class="ecard-tag">Solitaire</span><span class="ecard-tag">Autonomie</span></div>
+      </div>
+    </div>
+    <div class="ecard ec-hero">
+      <img class="ecard-img" src="assets/exp-madere2.jpg" alt="Madère">
+      <div class="ecard-body">
+        <div class="ecard-top"><span class="ecard-year">JUN 2025</span><span class="ecard-flag">🇵🇹</span><span class="ecard-country">Portugal</span></div>
+        <div class="ecard-title">Traversée de Madère</div>
+        <div class="ecard-desc">Premier grand trek en solitaire et en autonomie totale. Une aventure incroyable, dont j'ai réalisé un court métrage qui fut un succès communautaire. Le déclencheur d'un feu qui ne s'éteindra plus.</div>
+        <div class="ecard-foot"><span class="ecard-stats">180 KM · 6 JOURS · 9K5 D+</span><span class="ecard-tag">Solitaire</span><span class="ecard-tag">Autonomie</span></div>
+      </div>
+    </div>
+    <div class="ecard">
+      <img class="ecard-img" src="assets/exp-ossau.jpg" alt="Ossau">
+      <div class="ecard-body">
+        <div class="ecard-top"><span class="ecard-year">JUL 2025</span><span class="ecard-flag">🇫🇷</span><span class="ecard-country">Pyrénées · France</span></div>
+        <div class="ecard-title">Tour du Pic du Midi d'Ossau</div>
+        <div class="ecard-desc">Aventure en autonomie de plusieurs jours dans les Pyrénées. Tests du nouveau matériel, vlogs et photos outdoor.</div>
+        <div class="ecard-foot"><span class="ecard-stats">45 KM · 3 JOURS · 2K5 D+ · -2°C</span><span class="ecard-tag">Autonomie</span></div>
+      </div>
+    </div>
+    <div class="ecard ec-hot">
+      <img class="ecard-img" src="assets/exp-laponie2.jpg" alt="Laponie" style="object-position:center 60%">
+      <div class="ecard-body">
+        <div class="ecard-top"><span class="ecard-year">FÉV 2026</span><span class="ecard-flag">🇸🇪</span><span class="ecard-country">Laponie · Suède</span></div>
+        <div class="ecard-title">Kungsleden — Laponie</div>
+        <div class="ecard-desc">Ma première expédition au dessus du cercle polaire arctique. Une retraite spirituelle extrême en autonomie totale. Montage du court métrage et long métrage en cours.</div>
+        <div class="ecard-foot"><span class="ecard-stats">115 KM · 5 JOURS · -24°C</span><span class="ecard-tag">Solitaire</span><span class="ecard-tag">Autonomie</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ ATHLÈTE ══ -->
+<section id="s-athl" class="athl">
+  <div class="stag"><span class="stag-n">05</span>// ATHLÈTE HYBRIDE</div>
+  <div class="athl-g">
+    <div>
+      <div class="athl-t">ATHLÈTE<span class="sub">HYBRIDE</span></div>
+      <div class="athl-p">Compétiteur dans l'âme, j'ai toujours cherché l'adversité pour me dépasser. La confrontation m'apprend, me forge.<br><br>Ce parcours m'a construit un profil d'athlète complet — multi-terrain, hybride. Une polyvalence rare qui donne au contenu une crédibilité que peu de créateurs peuvent revendiquer.</div>
+      <div class="dtags">
+        <span class="dtag">Athlétisme</span><span class="dtag">Escalade</span><span class="dtag">Trail</span><span class="dtag">Course sur route</span>
+        <span class="dtag">Boxe anglaise</span><span class="dtag">Boxe thaïlandaise</span><span class="dtag">Jiu-Jitsu</span><span class="dtag">Krav-Maga</span>
+      </div>
+      <div class="running-wrap">
+        <img src="assets/running-finish.jpg" alt="Fin de course">
+        <span class="running-label">// PERFORMANCE — DE L'ARCTIQUE À L'ASPHALTE</span>
+      </div>
+    </div>
+    <div>
+      <div class="ccard">
+        <div style="font-family:var(--fm);font-size:9px;letter-spacing:3px;color:rgba(255,69,0,0.7);text-transform:uppercase;margin-bottom:18px">// PALMARÈS COMBAT</div>
+        <div class="cstats">
+          <div class="cs"><span class="cs-v cyan" data-count="15">15</span><span class="cs-l">Victoires</span></div>
+          <div class="cs"><span class="cs-v orange" data-count="13">13</span><span class="cs-l">KO</span></div>
+          <div class="cs"><span class="cs-v mid" data-count="2">2</span><span class="cs-l">Défaites</span></div>
+        </div>
+        <div style="font-family:var(--fd);font-size:14px;text-transform:uppercase;letter-spacing:2px;border-top:1px solid rgba(255,255,255,0.05);padding-top:16px;margin-bottom:4px">8× Champion Régional</div>
+        <div style="font-family:var(--fm);font-size:9px;letter-spacing:2px;color:var(--cyan);text-transform:uppercase;margin-bottom:12px">Boxe anglaise & thaïlandaise</div>
+        <div style="font-family:var(--fm);font-size:11px;color:var(--mid);line-height:1.7">En rémission de blessures aux poignets — retour prévu dès que possible. C'est viscéral.</div>
+        <div class="athlete-photo-wrap"><img src="assets/athlete.jpg" alt="Athlète"></div>
+      </div>
+      <div class="mara">
+        <div><div class="mara-l">// PROCHAIN DÉFI RUNNING</div><div class="mara-n">Marathon de Paris</div><div style="font-family:var(--fm);font-size:9px;color:var(--orange);letter-spacing:2px;text-transform:uppercase;margin-top:10px">De l'arctique à l'asphalte</div></div>
+        <div class="mara-d">42 KM<br>AVRIL 2026<br><span style="font-family:var(--fm);font-size:10px;color:#00e676;letter-spacing:1px;animation:blink 1s infinite;display:inline-block">OBJECTIF : 3H20</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTENU ══ -->
+<section id="s-cont" class="cont">
+  <div class="stag"><span class="stag-n">06</span>// CONTENU & PRODUCTION</div>
+  <div class="cont-g">
+    <div>
+      <div class="cont-t">CONTENU<br>& PROD.</div>
+      <div class="cont-p">Je produis du contenu à forte valeur narrative et visuelle. Pas du contenu consommable, mais du contenu mémorable. Chaque expédition devient un film.</div>
+    </div>
+    <div>
+      <div class="fmts">
+        <div class="fmt on"><div class="fmt-i">// FILM</div><div class="fmt-n">Courts Métrages</div><div class="fmt-d">YouTube & Instagram. Montage cinématographique, narration forte. Le format signature.</div></div>
+        <div class="fmt on"><div class="fmt-i">// LONG</div><div class="fmt-n">Long Métrage</div><div class="fmt-d">Format documentaire immersif. YouTube. En production → Kungsleden (Laponie).</div></div>
+        <div class="fmt"><div class="fmt-i">// SOCIAL</div><div class="fmt-n">Vlogs & revues produits</div><div class="fmt-d">Immersion terrain et tests produits en conditions réelles. Une vitrine authentique pour les marques partenaires. TikTok & Instagram.</div></div>
+        <div class="fmt"><div class="fmt-i">// PHOTO</div><div class="fmt-n">Photographie</div><div class="fmt-d">Série terrain en conditions extrêmes. Des visuels bruts et authentiques, directement exploitables par les partenaires.</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="prod prod-wide">
+    <div class="prod-left">
+      <div class="prod-s">EN MONTAGE ACTUELLEMENT</div>
+      <div class="prod-n">Kungsleden — Laponie Suédoise 2026</div>
+      <div class="prod-d">Court métrage dynamique + long métrage documentaire.<br><br>Diffusion prévue : YouTube, Instagram, TikTok.<br><br>Contenu d'exception à venir — les marques présentes bénéficient d'une visibilité de premier plan.</div>
+    </div>
+    <div class="prod-right">
+      <img src="assets/production.jpg" alt="Production Kungsleden">
+    </div>
+  </div>
+</section>
+
+<!-- ══ OFFRES ══ -->
+<section id="s-offres" class="offres">
+  <div class="stag"><span class="stag-n">07</span>// OFFRES PARTENARIATS</div>
+  <div class="offres-tt">CE QUE JE<br><em>PROPOSE</em></div>
+  <div class="offres-intro">Je propose des collaborations construites autour de mes expéditions.</div>
+  <div class="offres-g">
+    <div class="ocard">
+      <img class="ocard-bg" src="assets/off-1.jpg" alt="">
+      <div class="ocard-body">
+        <div class="onum">01</div>
+        <div class="oname">Vos produits dans mes aventures</div>
+        <ul class="olist"><li>Intégration naturelle en expédition ou en compétition</li><li>Photo & vidéo en conditions que peu de créateurs atteignent</li><li>Format adaptable selon vos objectifs de campagne</li><li>Une histoire autour du produit, pas une pub</li></ul>
+      </div>
+    </div>
+    <div class="ocard">
+      <img class="ocard-bg" src="assets/off-2.jpg" alt="">
+      <div class="ocard-body">
+        <div class="onum">02</div>
+        <div class="oname">Codes promo & affiliation traçable</div>
+        <ul class="olist"><li>Code dédié à votre marque sur chaque publication</li><li>Lien d'affiliation avec suivi des conversions</li><li>Rapport de performance après chaque activation</li><li>ROI mesurable, pas d'engagement à l'aveugle</li></ul>
+      </div>
+    </div>
+    <div class="ocard">
+      <img class="ocard-bg" src="assets/off-3.jpg" alt="">
+      <div class="ocard-body">
+        <div class="onum">03</div>
+        <div class="oname">Tests terrain en conditions réelles</div>
+        <ul class="olist"><li>Utilisation prolongée en conditions extrêmes réelles</li><li>Retour honnête, documenté en photo et vidéo</li><li>Format libre : vlog, post dédié, intégré en expédition</li><li>Des conditions que les laboratoires ne peuvent pas simuler</li></ul>
+      </div>
+    </div>
+    <div class="ocard">
+      <img class="ocard-bg" src="assets/off-4.jpg" alt="">
+      <div class="ocard-body">
+        <div class="onum">04</div>
+        <div class="oname">Partenariat ambassadeur long terme</div>
+        <ul class="olist"><li>Présence de votre marque sur plusieurs aventures</li><li>Exclusivité catégorie disponible</li><li>Storytelling continu, construit ensemble</li><li>Une collaboration qui évolue avec le projet</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DIFF ══ -->
+<section id="s-diff" class="diff">
+  <div class="stag"><span class="stag-n">08</span>// DIFFÉRENCIATION</div>
+  <div class="diff-g">
+    <div>
+      <div class="diff-q">JE NE MONTRE<br>PAS UN<br><em>PRODUIT.</em></div>
+      <div class="diff-sub">Je montre ce qu'il permet d'accomplir. C'est la différence entre un post sponsorisé et une aventure commune. Un engagement authentique, des conditions que peu acceptent de traverser.</div>
+    </div>
+    <div class="dpts">
+      <div class="dpt on"><div class="dpt-i">01</div><div><div class="dpt-t">Expéditions réelles</div><div class="dpt-s">Pas de simulation. Des environnements que peu acceptent de traverser.</div></div></div>
+      <div class="dpt on"><div class="dpt-i">02</div><div><div class="dpt-t">Conditions extrêmes</div><div class="dpt-s">Du cercle arctique aux terrains de combat, de la canicule à la haute altitude. La vraie vie des produits.</div></div></div>
+      <div class="dpt"><div class="dpt-i">03</div><div><div class="dpt-t">Storytelling émotionnel</div><div class="dpt-s">Le produit ne s'affiche pas. Il participe à l'aventure. C'est la différence entre une pub et une démonstration.</div></div></div>
+      <div class="dpt"><div class="dpt-i">04</div><div><div class="dpt-t">Profil hybride unique</div><div class="dpt-s">Aventures, compétitions, films d'expéditions. Trois angles pour raconter votre produit.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AUDIENCE ══ -->
+<section id="s-aud" class="aud">
+  <div class="stag"><span class="stag-n">09</span>// MES CANAUX</div>
+  <div class="aud-top">
+    <div class="aud-tt">MES<br><span class="outline">CANAUX</span></div>
+    <div class="aud-note">Projet en phase de lancement. Le meilleur contenu reste à venir, et vos produits peuvent en faire partie dès le début.</div>
+  </div>
+  <div class="qr-grid">
+    <div class="qr-card">
+      <div class="qr-label">INSTAGRAM</div>
+      <div class="qr-placeholder">QR</div>
+      <div class="qr-handle">@zayronyx</div>
+      <div class="qr-status actif">● Actif</div>
+    </div>
+    <div class="qr-card">
+      <div class="qr-label">TIKTOK</div>
+      <div class="qr-placeholder">QR</div>
+      <div class="qr-handle">@zayronyx</div>
+      <div class="qr-status construction">En construction</div>
+    </div>
+    <div class="qr-card">
+      <div class="qr-label">YOUTUBE</div>
+      <div class="qr-placeholder">QR</div>
+      <div class="qr-handle">zayronyx.project</div>
+      <div class="qr-status construction">En construction</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AI ══ -->
+<section id="s-ai" class="ai">
+  <div class="ai-bg">AI</div>
+  <div class="stag" style="position:relative;z-index:2"><span class="stag-n">10</span>// EXPERTISE & AVANTAGE COMPÉTITIF</div>
+  <div class="ai-g">
+    <div>
+      <div class="ai-t">MON ATOUT MAJEUR :<br><span class="cyan">AI SPECIALIST</span></div>
+      <div class="ai-p">Je suis spécialiste en intelligence artificielle au sein du Leader Européen du E-Learning. Mon travail : automatiser des processus, des tâches, des métiers entiers avec des outils d'IA. Cette expertise me permet de structurer un projet créatif scalable, agile et indépendant.</div>
+      <div class="aitags">
+        <span class="aitag">Automatisation IA</span><span class="aitag">Production de contenu</span>
+      </div>
+    </div>
+    <div class="ai-badge">
+      <div class="ai-bl">// Avantage pour les marques</div>
+      <div class="ai-bm">Seul,<br>mais à taille<br>d'entreprise.</div>
+      <div class="ai-bi">
+        <div class="ai-bii">Optimisation complète de la production de contenu</div>
+        <div class="ai-bii">Collaboration plus efficace et réactive</div>
+        <div class="ai-bii">Structuration d'un projet à long terme</div>
+        <div class="ai-bii">Scalabilité : plus d'expéditions, plus de contenu</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FUTURS ══ -->
+<section id="s-fut" class="fut">
+  <div class="stag"><span class="stag-n">11</span>// PROCHAINES MISSIONS</div>
+  <div class="fut-t">PROCHAINES<br><em>MISSIONS</em></div>
+  <div class="ecards">
+    <div class="ecard">
+      <img class="ecard-img" src="assets/exp-marathon.png" alt="Marathon de Paris">
+      <div class="ecard-body">
+        <div class="ecard-top"><span class="ecard-year">AVR 2026</span><span class="ecard-flag">🇫🇷</span><span class="ecard-country">Paris · France</span></div>
+        <div class="ecard-title">Marathon de Paris</div>
+        <div class="ecard-desc">De l'arctique à l'asphalte. Le profil hybride dans toute sa dimension. Vos produits running et urban testés en compétition réelle.</div>
+        <div class="ecard-foot"><span class="ecard-stats">42 KM · OBJECTIF 3H20</span></div>
+      </div>
+    </div>
+    <div class="ecard ec-soft">
+      <img class="ecard-img" src="assets/exp-gr20.png" alt="GR20">
+      <div class="ecard-body">
+        <div class="ecard-top"><span class="ecard-year">2026</span><span class="ecard-flag">🇫🇷</span><span class="ecard-country">Corse · France</span></div>
+        <div class="ecard-title">GR20 — Corse</div>
+        <div class="ecard-desc">Le trek le plus exigeant de France. Pierriers, crêtes et paysages époustouflants. Contenu haute qualité garanti — opportunité partenariat à saisir.</div>
+        <div class="ecard-foot"><span class="ecard-stats">180 KM · 8 JOURS · 13 000 D+</span><span class="ecard-tag">Solitaire</span><span class="ecard-tag">Autonomie</span></div>
+      </div>
+    </div>
+    <div class="ecard ec-hot">
+      <img class="ecard-img" src="assets/exp-draa.png" alt="Vallée du Drâa">
+      <div class="ecard-body">
+        <div class="ecard-top"><span class="ecard-year">2026–2027</span><span class="ecard-flag">🇲🇦</span><span class="ecard-country">Désert · Maroc</span></div>
+        <div class="ecard-title">Vallée du Drâa — Maroc</div>
+        <div class="ecard-desc">Traversée du désert marocain. Chaleur extrême, isolement total. L'antithèse de la Laponie — la même intensité, un autre élément.</div>
+        <div class="ecard-foot"><span class="ecard-stats">200 KM · 8 JOURS · DÉSERT</span><span class="ecard-tag">Solitaire</span><span class="ecard-tag">Autonomie</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="box-row">
+    <div><div class="brl">// Projet combat</div><div class="brn">Reprise des combats de boxe — en préparation</div></div>
+    <div class="brs">EN RÉMISSION</div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="s-ctct" class="ctct">
+  <div class="ctct-glow"></div>
+  <div class="stag" style="position:relative;z-index:2"><span class="stag-n">12</span>// DEVENONS PARTENAIRES</div>
+  <div class="ctct-g">
+    <div>
+      <div class="ctct-tt">DEVENONS<br><em>PARTENAIRES</em></div>
+      <div class="ctct-p">Je ne vous propose pas un simple partenariat, mais une aventure commune à long terme. Un partenariat ensemble ? C'est une mise en avant de vos produits dans des conditions extrêmes. L'assurance de s'engager avec un créateur fiable, ambitieux, et qui a une soif qu'aucun sommet ne pourra épancher.<br><br>Alors qu'attendons-nous ?</div>
+      <div class="ctct-socials">
+        <div class="ctct-soc"><span class="ctct-soc-p">// EMAIL</span><span class="ctct-soc-h">enzo.parme@aol.fr</span></div>
+        <div class="ctct-soc"><span class="ctct-soc-p">// INSTAGRAM</span><span class="ctct-soc-h">@zayronyx</span></div>
+        <div class="ctct-soc"><span class="ctct-soc-p">// TIKTOK</span><span class="ctct-soc-h">@zayronyx</span></div>
+        <div class="ctct-soc ctct-soc-soon"><span class="ctct-soc-p">// YOUTUBE</span><span class="ctct-soc-h cyan">zayronyx.project</span></div>
+      </div>
+    </div>
+    <div class="ctct-right-photo">
+      <img class="pcard" src="assets/contact-right.jpg" alt="">
+    </div>
+  </div>
+  <div class="ctct-ft">MEDIA KIT 2026 — ENZO PARMÉ — EXPLORATEUR / ATHLÈTE HYBRIDE / AI SPECIALIST</div>
+</section>
+
+<div class="fbar">
+  <div class="fbar-n">Enzo Parmé — Media Kit 2026</div>
+  <div class="fbar-n">DA 01 // SIGNAL IN THE DARK</div>
+  <div class="fbar-n">Version 1.0 — Confidentiel</div>
+</div>
+
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ══════════════════════════════════════════
+   BOOT TERMINAL
+══════════════════════════════════════════ */
+var BOOT_MSGS = [
+  '> SYSTÈME: DA_01 // SIGNAL IN THE DARK',
+  '> DOSSIER: ENZO_PARMÉ — MEDIA_KIT_2026',
+  '> GPS: 68.3540°N / 18.8313°E — CONNECTÉ',
+  '> TEMPÉRATURE OPÉRATIONNELLE: -22°C',
+  '> PROTOCOLE PARTENARIAT: INITIALISÉ',
+  '> SIGNAL TRANSMIS ─────────────── [OK]'
+];
+
+function initBoot() {
+  var boot  = document.getElementById('boot');
+  var log   = document.getElementById('boot-log');
+  var fill  = document.getElementById('boot-fill');
+  var pct   = document.getElementById('boot-pct');
+  var i = 0;
+
+  function setProgress(p) {
+    fill.style.width = p + '%';
+    pct.textContent  = p + '%';
+  }
+
+  function nextLine() {
+    if (i >= BOOT_MSGS.length) {
+      // Ramp to 100%
+      var p = 82;
+      var iv = setInterval(function() {
+        p = Math.min(100, p + 2);
+        setProgress(p);
+        if (p >= 100) {
+          clearInterval(iv);
+          setTimeout(function() { boot.classList.add('off'); }, 250);
+          setTimeout(function() {
+            boot.remove();
+            document.getElementById('hnav').classList.add('vis');
+          }, 1150);
+        }
+      }, 18);
+      return;
+    }
+    var span = document.createElement('span');
+    span.className = 'bl';
+    span.textContent = BOOT_MSGS[i];
+    log.appendChild(span);
+    setProgress(Math.round((i / BOOT_MSGS.length) * 82));
+    i++;
+    setTimeout(nextLine, 250 + Math.random() * 110);
+  }
+
+  setTimeout(nextLine, 350);
+}
+
+/* ══════════════════════════════════════════
+   CUSTOM CURSOR (crosshair + lag ring)
+══════════════════════════════════════════ */
+function initCursor() {
+  var crs  = document.getElementById('crs');
+  var ring = document.getElementById('crs-ring');
+  var tx = 0, ty = 0, cx = window.innerWidth/2, cy = window.innerHeight/2;
+
+  document.addEventListener('mousemove', function(e) {
+    tx = e.clientX; ty = e.clientY;
+    crs.style.left = tx + 'px';
+    crs.style.top  = ty + 'px';
+  });
+
+  // Ring follows with smooth lag (rAF loop)
+  (function loop() {
+    cx += (tx - cx) * 0.11;
+    cy += (ty - cy) * 0.11;
+    ring.style.left = cx + 'px';
+    ring.style.top  = cy + 'px';
+    requestAnimationFrame(loop);
+  })();
+
+  // Expand ring on interactive elements
+  var hoverEls = '.hn,.erow,.ocard,.pill,.plat,.fcard,.dpt,.val,.clink,.dcard,.fmt,.tl-item';
+  document.querySelectorAll(hoverEls).forEach(function(el) {
+    el.addEventListener('mouseenter', function() { ring.classList.add('xl'); });
+    el.addEventListener('mouseleave', function() { ring.classList.remove('xl'); });
+  });
+}
+
+/* ══════════════════════════════════════════
+   FLOATING NAV DOTS
+══════════════════════════════════════════ */
+var SECTIONS = [
+  ['s-cover','COVER'],['s-hero','HERO'],['s-pos','POSITION'],
+  ['s-hist','HISTOIRE'],['s-exp','MISSIONS'],['s-athl','ATHLÈTE'],
+  ['s-cont','CONTENU'],['s-offres','OFFRES'],['s-diff','DIFF.'],
+  ['s-aud','AUDIENCE'],['s-ai','AI'],['s-fut','FUTUR'],['s-ctct','CONTACT']
+];
+
+function initNav() {
+  var nav = document.getElementById('hnav');
+  SECTIONS.forEach(function(pair) {
+    var id = pair[0], label = pair[1];
+    if (!document.getElementById(id)) return;
+    var dot = document.createElement('div');
+    dot.className = 'hn';
+    dot.dataset.l = label;
+    dot.dataset.s = id;
+    dot.addEventListener('click', function() {
+      document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+    });
+    nav.appendChild(dot);
+  });
+
+  function updateNav() {
+    var sy = window.scrollY + window.innerHeight * 0.38;
+    var active = 0;
+    SECTIONS.forEach(function(pair, i) {
+      var el = document.getElementById(pair[0]);
+      if (el && el.offsetTop <= sy) active = i;
+    });
+    document.querySelectorAll('.hn').forEach(function(d, i) {
+      d.classList.toggle('on', i === active);
+    });
+  }
+
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+}
+
+/* ══════════════════════════════════════════
+   SCROLL REVEALS (IntersectionObserver)
+══════════════════════════════════════════ */
+function initReveals() {
+  // Rules: selector → reveal class + optional stagger
+  var RULES = [
+    { s: '.stag',                                                 c: '',   st: false },
+    { s: '.hero-t,.athl-t,.hist-t,.exp-bt,.aud-tt,.fut-t',       c: '',   st: false },
+    { s: '.diff-q,.ai-t,.ctct-tt,.pos-t,.cont-t',                c: '',   st: false },
+    { s: '.hero-p,.athl-p,.cont-p,.ctct-p,.hist-intro',          c: '',   d: 2 },
+    { s: '.hero-sig,.pos-stmt,.diff-sub',                         c: 'rh', d: 3 },
+    { s: '.dcard,.ai-badge',                                      c: 'rs', d: 2 },
+    { s: '.pill',                                                 c: 'rs', st: true },
+    { s: '.val',                                                  c: '',   st: true },
+    { s: '.erow',                                                 c: '',   st: true },
+    { s: '.ocard',                                                c: 'rs', st: true },
+    { s: '.fcard',                                                c: 'rs', st: true },
+    { s: '.dpt',                                                  c: 'rh', st: true },
+    { s: '.plat',                                                 c: 'rs', st: true },
+    { s: '.fmt',                                                  c: '',   st: true },
+    { s: '.tl-item',                                              c: 'rh', st: true },
+    { s: '.hist-photo-wrap,.athlete-photo-wrap',                  c: 'rs', d: 3 },
+    { s: '.ctct-right-photo',                                     c: 'rr', d: 2 },
+    { s: '.prod,.mara,.box-row',                                  c: '',   d: 2 },
+    { s: '.csm',                                                  c: '',   d: 2 },
+    { s: '.aud-top',                                              c: '',   st: false },
+    { s: '.cover-main',                                           c: '',   st: false },
+    { s: '.cover-ftr',                                            c: '',   d: 3 },
+  ];
+
+  RULES.forEach(function(rule) {
+    document.querySelectorAll(rule.s).forEach(function(el, i) {
+      if (el.classList.contains('rv')) return; // skip if already tagged
+      el.classList.add('rv');
+      if (rule.c) el.classList.add(rule.c);
+      var delay = rule.st ? Math.min(i + 1, 8) : (rule.d || 0);
+      if (delay > 0) el.classList.add('d' + delay);
+    });
+  });
+
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.07, rootMargin: '0px 0px -30px 0px' });
+
+  document.querySelectorAll('.rv').forEach(function(el) { io.observe(el); });
+}
+
+/* ══════════════════════════════════════════
+   ANIMATED COUNTERS
+══════════════════════════════════════════ */
+function initCounters() {
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var el      = e.target;
+      var target  = parseInt(el.dataset.count, 10);
+      var suffix  = el.dataset.suffix || '';
+      var display = el.dataset.display || null;
+
+      if (display) {
+        // Animate to a round number then snap to display
+        var dur = 900, start = performance.now();
+        (function tick(now) {
+          var p   = Math.min((now - start) / dur, 1);
+          var ease = 1 - Math.pow(1 - p, 3);
+          var val  = Math.round(ease * (target / 1000));
+          el.textContent = val + 'K';
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = display;
+        })(performance.now());
+        return;
+      }
+
+      var dur   = Math.min(800 + target * 1.2, 1400);
+      var start = performance.now();
+      (function tick(now) {
+        var p    = Math.min((now - start) / dur, 1);
+        var ease = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(ease * target) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      })(performance.now());
+    });
+  }, { threshold: 0.6 });
+
+  document.querySelectorAll('[data-count]').forEach(function(el) { io.observe(el); });
+}
+
+/* ══════════════════════════════════════════
+   GLITCH EFFECT (cover title)
+══════════════════════════════════════════ */
+function initGlitch() {
+  var el = document.querySelector('.cover-name');
+  if (!el) return;
+
+  function fire() {
+    var n = 0, total = 10;
+    var iv = setInterval(function() {
+      var r = n % 2;
+      el.style.textShadow = r
+        ? '3px 0 rgba(0,212,255,0.8), -3px 0 rgba(255,69,0,0.7)'
+        : '-2px 0 rgba(0,212,255,0.6),  2px 0 rgba(255,69,0,0.5)';
+      el.style.transform = r ? 'translateX(3px)' : 'translateX(-2px)';
+      if (++n >= total) {
+        clearInterval(iv);
+        el.style.textShadow = '';
+        el.style.transform  = '';
+        setTimeout(fire, 4000 + Math.random() * 5000);
+      }
+    }, 55);
+  }
+
+  setTimeout(fire, 3500);
+}
+
+/* ══════════════════════════════════════════
+   PARALLAX (photo background sections)
+══════════════════════════════════════════ */
+function initParallax() {
+  var els = document.querySelectorAll('.photo-overlay');
+  if (!els.length) return;
+
+  function update() {
+    var wh = window.innerHeight;
+    els.forEach(function(el) {
+      var rect = el.getBoundingClientRect();
+      if (rect.bottom < -50 || rect.top > wh + 50) return;
+      // Center of section relative to viewport center
+      var centerOffset = (rect.top + rect.height * 0.5) - wh * 0.5;
+      var shift = centerOffset * 0.12;
+      el.style.backgroundPosition = 'center calc(50% + ' + shift + 'px)';
+    });
+  }
+
+  window.addEventListener('scroll', update, { passive: true });
+  update();
+}
+
+/* ══════════════════════════════════════════
+   TYPED TEXT (hero signature line)
+══════════════════════════════════════════ */
+function initTyped() {
+  var el = document.querySelector('.hero-sig');
+  if (!el) return;
+  var text = el.textContent.trim();
+  el.textContent = '';
+
+  var cursor = document.createElement('span');
+  cursor.style.cssText = 'display:inline-block;width:1px;height:1em;background:rgba(0,212,255,0.7);vertical-align:middle;margin-left:2px;animation:blink 1s infinite';
+  el.appendChild(cursor);
+
+  var io = new IntersectionObserver(function(entries) {
+    if (!entries[0].isIntersecting) return;
+    io.disconnect();
+    var i = 0;
+    var iv = setInterval(function() {
+      el.insertBefore(document.createTextNode(text[i]), cursor);
+      i++;
+      if (i >= text.length) clearInterval(iv);
+    }, 28);
+  }, { threshold: 0.5 });
+
+  io.observe(el);
+}
+
+/* ══════════════════════════════════════════
+   INIT ALL
+══════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', function() {
+  initBoot();
+  initCursor();
+  initNav();
+  initReveals();
+  initCounters();
+  initGlitch();
+  initParallax();
+  initTyped();
+});
+
+})();
+</script>
+
+
+</body>
+</html>
